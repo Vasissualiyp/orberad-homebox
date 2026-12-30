@@ -1,0 +1,28 @@
+manifest = 1
+id = "homebox"
+name = "Homebox"
+version = "0.1.0"
+description = "Read and search your Homebox inventory: locations, items and photos, as a page and a command."
+license = "AGPL-3.0-or-later"
+
+[requires]
+core = ">=1.13,<2"
+
+[optional]
+
+[python]
+dependencies = []
+
+[system]
+commands = []
+services = [
+  { name = "Homebox", reason = "holds the inventory; reached over its REST API with a token or login that you provide", setting = "url" },
+]
+
+[uses]
+network = ["your Homebox at the address in the url setting (REST API, HTTP or HTTPS; read only, plus the login request)"]
+files = ["the credential file named in the token_file setting (read for each request)", "a disposable photo cache under the program's cache directory"]
+programs = []
+
+[entry]
+python = "actl_homebox:contributor"
