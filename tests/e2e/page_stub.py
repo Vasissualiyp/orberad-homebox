@@ -10,10 +10,10 @@ import zlib
 from pathlib import Path
 from typing import Any
 
-from agentctl_core.kernel.contrib import AssetBundle, Policy, Route
-from agentctl_core.web.http import HttpError, Response
+from orberad.kernel.contrib import AssetBundle, Policy, Route
+from orberad.web.http import HttpError, Response
 
-STATIC = Path(__file__).resolve().parents[2] / "src" / "actl_homebox" / "static"
+STATIC = Path(__file__).resolve().parents[2] / "src" / "orberad_homebox" / "static"
 NAMESPACE = uuid.UUID("6f1c2d3e-4a5b-4c6d-8e7f-001122334455")
 MARKUP = "Spare fuse <b>5A</b>"
 SAVED_AT = "2030-01-02T03:04:05Z"

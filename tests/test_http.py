@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from agentctl_core.testing import plugins, web
+from orberad.testing import plugins, web
 
 import ext
 from conftest import ROOT
@@ -35,8 +35,8 @@ def fake() -> Iterator[FakeHomebox]:
     found.close()
 
 
-def configure(actl_home: Path, url: str, token_file: Path) -> None:
-    directory = actl_home / "config"
+def configure(orberad_home: Path, url: str, token_file: Path) -> None:
+    directory = orberad_home / "config"
     directory.mkdir(parents=True, exist_ok=True)
     (directory / "config.toml").write_text(
         f"[plugins.homebox]\nurl = {json.dumps(url)}\ntoken_file = {json.dumps(str(token_file))}\n"
@@ -50,7 +50,7 @@ def with_plugins(home: Path, tmp_path: Path) -> None:
 
 @contextmanager
 def serving(tmp_path: Path) -> Iterator[tuple[web.ServerProcess, web.HttpSession]]:
-    with_plugins(Path(os.environ["ACTL_HOME"]), tmp_path)
+    with_plugins(Path(os.environ["ORBERAD_HOME"]), tmp_path)
     with web.ServerProcess() as server:
         yield server, web.pair(server.url, server.pair_link)
 
@@ -182,8 +182,8 @@ def test_the_command_works_inside_an_agent(
 ) -> None:
     configure(isolated, fake.url, fake.write_token(tmp_path / "credentials"))
     with_plugins(isolated, tmp_path)
-    env = {**os.environ, "ACTL_AGENT": "box1/claude-aaaaa"}
-    command = [sys.executable, "-P", "-m", "agentctl_core", "homebox", "find", "label", "--json"]
+    env = {**os.environ, "ORBERAD_AGENT": "box1/claude-aaaaa"}
+    command = [sys.executable, "-P", "-m", "orberad", "homebox", "find", "label", "--json"]
     run = subprocess.run(command, check=False, env=env, capture_output=True, text=True, timeout=60)
     assert run.returncode == 0, run.stderr
     names = [r["name"] for r in json.loads(run.stdout)["results"]]

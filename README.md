@@ -1,7 +1,7 @@
-# actl-homebox
+# orberad-homebox
 
-A plugin of [agentctl-core](https://github.com/Vasissualiyp/agentctl-core) that reads your
-[Homebox](https://homebox.software) inventory and shows it, as a page and as the command `actl homebox`.
+A plugin of [Orberad](https://github.com/Vasissualiyp/orberad) that reads your
+[Homebox](https://homebox.software) inventory and shows it, as a page and as the command `orberad homebox`.
 
 ![A place: its sub-places and its items, with made-up things](docs/screenshots/place.png)
 
@@ -13,19 +13,19 @@ A plugin of [agentctl-core](https://github.com/Vasissualiyp/agentctl-core) that 
 
 ## What you need
 
-- agentctl-core 1.13 or newer (below 2).
-- A Homebox server that the computer running agentctl-core can reach over HTTP or HTTPS.
+- Orberad 1.13 or newer (below 2).
+- A Homebox server that the computer running Orberad can reach over HTTP or HTTPS.
 - An API token, or the e-mail and password of a Homebox user.
 
 No third-party Python packages are needed.
 
 ## Install
 
-1. Install [agentctl-core](https://github.com/Vasissualiyp/agentctl-core).
+1. Install [Orberad](https://github.com/Vasissualiyp/orberad).
 2. Add the plugin:
 
    ```sh
-   actl plugin add https://github.com/Vasissualiyp/actl-homebox
+   orberad plugin add https://github.com/Vasissualiyp/orberad-homebox
    ```
 
 3. Put the token, or the login, in a file readable only by you (`chmod 600`). It holds either the token on one line,
@@ -37,36 +37,36 @@ No third-party Python packages are needed.
    ```
 
    Keys may have `export ` in front and values may be quoted; lines starting with `#` are ignored. At most 4096 bytes.
-4. Add to `~/.config/agentctl-core/config.toml`:
+4. Add to `~/.config/orberad/config.toml`:
 
    ```toml
    [plugins.homebox]
    url = "http://homebox.example.com:7745"
-   token_file = "~/.config/actl-homebox/credentials"
+   token_file = "~/.config/orberad-homebox/credentials"
    ```
 
-5. Run `actl web restart`.
-6. `actl homebox status` says what is missing and whether Homebox answers. Until both settings are there, the page
+5. Run `orberad web restart`.
+6. `orberad homebox status` says what is missing and whether Homebox answers. Until both settings are there, the page
    shows how to set them.
 
-**From a checkout** instead of `actl plugin add`, name the directory in `config.toml`, then restart:
+**From a checkout** instead of `orberad plugin add`, name the directory in `config.toml`, then restart:
 
 ```toml
 [plugins]
-paths = ["/home/alice/src/actl-homebox"]
+paths = ["/home/alice/src/orberad-homebox"]
 ```
 
 **Update, switch off, remove:**
 
 ```sh
-actl plugin update homebox
-actl plugin disable homebox       # and: actl plugin enable homebox
-actl plugin remove homebox        # keeps its settings and state; --purge deletes them
-actl web restart                # after any of these
+orberad plugin update homebox
+orberad plugin disable homebox       # and: orberad plugin enable homebox
+orberad plugin remove homebox        # keeps its settings and state; --purge deletes them
+orberad web restart                # after any of these
 ```
 
 A directory named in `paths` cannot be removed with `remove`: take it out of the file. See
-[Plugins](https://github.com/Vasissualiyp/agentctl-core/blob/main/docs/plugins.md).
+[Plugins](https://github.com/Vasissualiyp/orberad/blob/main/docs/plugins.md).
 
 ## Use it
 
@@ -89,12 +89,12 @@ The pictures show made-up things from the tests, with no real Homebox.
 ### The command
 
 ```sh
-actl homebox ls                     # the places as a tree (--fresh asks Homebox again)
-actl homebox find "label"           # items and places
-actl homebox show ID                # a place or an item (--type location|item)
-actl homebox items location ID      # its items (--page, --size, --q)
-actl homebox item ID                # everything about one item
-actl homebox status                 # set up? reachable?
+orberad homebox ls                     # the places as a tree (--fresh asks Homebox again)
+orberad homebox find "label"           # items and places
+orberad homebox show ID                # a place or an item (--type location|item)
+orberad homebox items location ID      # its items (--page, --size, --q)
+orberad homebox item ID                # everything about one item
+orberad homebox status                 # set up? reachable?
 ```
 
 Add `--json` for data. Exit codes: 0 success, 1 Homebox trouble, 2 not set up or bad input, 4 not
@@ -117,10 +117,10 @@ change them. The other two can also be changed on the Settings page; restart to 
 
 - **Read only.** The plugin itself sends only `GET` requests and, with an e-mail and password, the
   login request. Its service for other plugins can send any Homebox API request, writes too, with your credentials, so a
-  plugin you add (such as [homebox-pack](https://github.com/Vasissualiyp/actl-homebox-pack)) can change your inventory.
+  plugin you add (such as [homebox-pack](https://github.com/Vasissualiyp/orberad-homebox-pack)) can change your inventory.
 - **Owner only.** Every route needs an owner device; viewer devices are refused. There is no MCP
   tool. The command is allowed inside agents, so **an agent on this computer can read your
-  inventory** with `actl homebox`, as anyone with your shell can.
+  inventory** with `orberad homebox`, as anyone with your shell can.
 - **Credentials.** Only the path of the file is configured. Its content is not logged, returned,
   cached on disk or put into error messages; the login token stays in memory. No proxy is used and
   no redirect followed, so the credentials go only to `url`. With plain `http` they cross the network
@@ -142,14 +142,14 @@ and `homebox.row_actions`: [docs/for-plugins.md](docs/for-plugins.md).
 
 ## Development
 
-In a clone, with a Python environment that has agentctl-core and its development tools
-(`pip install -e '../agentctl-core[dev]'`):
+In a clone, with a Python environment that has Orberad and its development tools
+(`pip install -e '../orberad[dev]'`):
 
 ```sh
 python -m pytest                  # everything, with a made-up Homebox
 scripts/check fast                # lint, Python tests, JavaScript tests
 scripts/check e2e                 # the browser tests
-actl plugin check .
+orberad plugin check .
 ```
 
 `PYTHON` names another interpreter for `scripts/check`. The JavaScript tools are installed by

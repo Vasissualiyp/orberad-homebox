@@ -1,4 +1,4 @@
-# actl-homebox for other plugins
+# orberad-homebox for other plugins
 
 Require `homebox` in your manifest. [`tests/ext`](../tests/ext) is a complete small example: its
 `plugin.py` and `ext.js` add a row field, a badge and an action without any change here (the tests
@@ -6,7 +6,7 @@ write them out as a plugin tree of their own).
 
 ## Service `homebox.client` 1.0
 
-`services.require("homebox.client", ">=1,<2")`. Errors are `HomeboxError` (an `ActlError`) with a
+`services.require("homebox.client", ">=1,<2")`. Errors are `HomeboxError` (an `OrberadError`) with a
 stable `code`. Except `setup`, `tree`, `status` and `sweep`, every method raises `not_configured`
 when Homebox is not set up.
 
@@ -43,7 +43,7 @@ writes through it; a plugin that does is responsible for what it writes.
 ## Server point `homebox.row_fields`
 
 ```python
-from actl_homebox.points import RowField
+from orberad_homebox.points import RowField
 
 api.points.contribute("homebox.row_fields", RowField("my-plugin", fn, budget_ms=50))
 ```

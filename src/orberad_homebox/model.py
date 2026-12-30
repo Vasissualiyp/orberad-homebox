@@ -9,7 +9,7 @@ import math
 import re
 import unicodedata
 
-from actl_homebox.errors import HomeboxError
+from orberad_homebox.errors import HomeboxError
 
 UUID_RE = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\Z")
 NIL_UUID = "00000000-0000-0000-0000-000000000000"

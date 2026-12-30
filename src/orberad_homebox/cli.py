@@ -1,4 +1,4 @@
-"""`actl homebox`: the inventory from the command line. Every subcommand only reads."""
+"""`orberad homebox`: the inventory from the command line. Every subcommand only reads."""
 
 from __future__ import annotations
 
@@ -6,11 +6,11 @@ import argparse
 import sys
 from typing import Any, TextIO
 
-from agentctl_core.cli import output
+from orberad.cli import output
 
-from actl_homebox import clitext
-from actl_homebox.errors import HomeboxError, not_configured
-from actl_homebox.model import PAGE_DEFAULT, UUID_RE
+from orberad_homebox import clitext
+from orberad_homebox.errors import HomeboxError, not_configured
+from orberad_homebox.model import PAGE_DEFAULT, UUID_RE
 
 _KINDS = ("location", "item")
 

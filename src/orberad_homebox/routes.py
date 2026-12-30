@@ -7,10 +7,10 @@ import re
 from collections.abc import Callable
 from typing import Any
 
-from agentctl_core.web.http import HttpError, Request, Response
+from orberad.web.http import HttpError, Request, Response
 
-from actl_homebox.errors import HomeboxError
-from actl_homebox.model import PAGE_DEFAULT, Q_MAX, UUID_RE
+from orberad_homebox.errors import HomeboxError
+from orberad_homebox.model import PAGE_DEFAULT, Q_MAX, UUID_RE
 
 _NUMBER = re.compile(r"[0-9]{1,9}")
 _WHICH = re.compile(r"thumb|[0-7]")

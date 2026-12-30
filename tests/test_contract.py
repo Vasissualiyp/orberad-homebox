@@ -7,16 +7,16 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from agentctl_core import builtin
-from agentctl_core.harness import registry
-from agentctl_core.kernel.boot import Booted, boot
-from agentctl_core.kernel.config import Config
-from agentctl_core.kernel.paths import Paths
-from agentctl_core.testing import plugins
+from orberad import builtin
+from orberad.harness import registry
+from orberad.kernel.boot import Booted, boot
+from orberad.kernel.config import Config
+from orberad.kernel.paths import Paths
+from orberad.testing import plugins
 
-from actl_homebox import contributor
-from actl_homebox.points import RowField
 from ext import CONTRIBUTOR as EXT
+from orberad_homebox import contributor
+from orberad_homebox.points import RowField
 
 TREE = Path(__file__).resolve().parent.parent
 ROUTES = {
@@ -67,7 +67,7 @@ def test_what_the_plugin_declares() -> None:
 
     assert found.services.version("homebox.client") == "1.0"
     command = next(c for c in items("core.cli") if c.name == "homebox")
-    assert command.target == "actl_homebox.cli:Command"
+    assert command.target == "orberad_homebox.cli:Command"
     assert command.inside_agent == "allow"
     bundle = next(a for a in items("core.assets") if a.owner == "homebox")
     assert (bundle.surface, bundle.entries, bundle.css) == ("app", ("entry.js",), ("homebox.css",))

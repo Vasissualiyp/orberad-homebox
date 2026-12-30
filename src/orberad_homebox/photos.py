@@ -15,10 +15,10 @@ import threading
 from collections.abc import Callable
 from pathlib import Path
 
-from agentctl_core.kernel.clock import Clock, SystemClock
+from orberad.kernel.clock import Clock, SystemClock
 
-from actl_homebox.errors import HomeboxError
-from actl_homebox.model import photo_list, uuid_of
+from orberad_homebox.errors import HomeboxError
+from orberad_homebox.model import photo_list, uuid_of
 
 THUMB_MAX = 1_000_000
 PHOTO_MAX = 6_000_000

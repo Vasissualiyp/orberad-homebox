@@ -27,7 +27,7 @@ export const muted = (text, attrs = {}) => h('p', { class: 'homebox-muted', ...a
 
 const EXAMPLE = `[plugins.homebox]
 url = "http://homebox.example.com:7745"
-token_file = "~/.config/actl-homebox/credentials"`;
+token_file = "~/.config/orberad-homebox/credentials"`;
 
 export function setupCard(setup) {
   return h(
@@ -39,7 +39,7 @@ export function setupCard(setup) {
       'p',
       {},
       'The file holds either an API token on one line, or two lines EMAIL=… and PASSWORD=… of ' +
-        'a Homebox user. Make it readable only by you (chmod 600), then restart agentctl-core.',
+        'a Homebox user. Make it readable only by you (chmod 600), then restart orberad.',
     ),
     setup?.text && muted(setup.text),
   );

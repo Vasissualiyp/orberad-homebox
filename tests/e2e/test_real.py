@@ -11,7 +11,7 @@ import pytest
 
 pytest.importorskip("playwright.sync_api")
 
-from agentctl_core.testing import browser, plugins, web
+from orberad.testing import browser, plugins, web
 from playwright.sync_api import expect
 
 import ext

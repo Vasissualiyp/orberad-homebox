@@ -25,4 +25,4 @@ files = ["the credential file named in the token_file setting (read for each req
 programs = []
 
 [entry]
-python = "actl_homebox:contributor"
+python = "orberad_homebox:contributor"

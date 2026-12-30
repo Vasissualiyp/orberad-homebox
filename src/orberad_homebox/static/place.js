@@ -14,7 +14,7 @@ import {
 } from './dom.js';
 import { PAUSE_MS, countText, openSet, pages } from './logic.js';
 
-const OPEN_KEY = 'actl.homebox.open';
+const OPEN_KEY = 'orberad.homebox.open';
 
 function storedOpen() {
   try {

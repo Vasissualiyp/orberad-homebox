@@ -18,10 +18,10 @@ from dataclasses import dataclass
 from typing import Any
 from urllib.parse import urlencode
 
-from agentctl_core.kernel.clock import Clock, SystemClock
+from orberad.kernel.clock import Clock, SystemClock
 
-from actl_homebox.config import Credential, Settings, bearer, read_credential
-from actl_homebox.errors import HomeboxError, not_configured
+from orberad_homebox.config import Credential, Settings, bearer, read_credential
+from orberad_homebox.errors import HomeboxError, not_configured
 
 MAX_JSON = 8 * 1024 * 1024
 MAX_BYTES = 64 * 1024 * 1024

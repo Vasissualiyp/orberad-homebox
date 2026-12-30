@@ -1,4 +1,4 @@
-"""`actl homebox` through core's command line, against a fake client."""
+"""`orberad homebox` through core's command line, against a fake client."""
 
 from __future__ import annotations
 
@@ -7,15 +7,15 @@ import json
 from types import SimpleNamespace
 
 import pytest
-from agentctl_core.cli import main
-from agentctl_core.kernel.config import Config
-from agentctl_core.kernel.contrib import CliCommand
-from agentctl_core.kernel.services import Services
+from orberad.cli import main
+from orberad.kernel.config import Config
+from orberad.kernel.contrib import CliCommand
+from orberad.kernel.services import Services
 
-from actl_homebox.errors import CODES, HomeboxError
 from fake_client import BENCH, IRON, STOREROOM, TOOLBOX, FakeClient
+from orberad_homebox.errors import CODES, HomeboxError
 
-COMMAND = CliCommand("homebox", "inventory", "actl_homebox.cli:Command", inside_agent="allow")
+COMMAND = CliCommand("homebox", "inventory", "orberad_homebox.cli:Command", inside_agent="allow")
 
 
 @pytest.fixture
@@ -232,17 +232,17 @@ def test_exit_status_follows_the_code(run, client, code):
     client.error = HomeboxError(code, "fixed text")
     status, out, err = run("item", IRON)
     assert (status, out) == (CODES[code][1], "")
-    assert err == "actl: fixed text\n"
+    assert err == "orberad: fixed text\n"
 
 
 @pytest.mark.parametrize("argv", [("show", "x"), ("items", "item", "x"), ("item", "../x")])
 def test_bad_ids_are_refused_before_any_call(run, client, argv):
     status, _, err = run(*argv)
-    assert (status, err) == (2, "actl: bad id\n")
+    assert (status, err) == (2, "orberad: bad id\n")
     assert client.calls == []
 
 
 def test_allowed_inside_an_agent(run, monkeypatch):
-    monkeypatch.setenv("ACTL_AGENT", "a1")
+    monkeypatch.setenv("ORBERAD_AGENT", "a1")
     for argv in (("ls",), ("find", "label"), ("item", IRON), ("status",)):
         assert run(*argv)[0] == 0

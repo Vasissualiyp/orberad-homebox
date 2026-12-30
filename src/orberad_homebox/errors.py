@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 
-from agentctl_core.kernel.errors import ActlError
+from orberad.kernel.errors import OrberadError
 
 # code -> (HTTP status, CLI exit)
 CODES: dict[str, tuple[int, int]] = {
@@ -29,7 +29,7 @@ NOT_CONFIGURED = "Homebox is not set up: set url and token_file in [plugins.home
 NOT_FOUND = "not found in Homebox"
 
 
-class HomeboxError(ActlError):
+class HomeboxError(OrberadError):
     """A refusal or an upstream problem.
 
     `extra` goes into error answers next to the code and the message. A `status` given here (the

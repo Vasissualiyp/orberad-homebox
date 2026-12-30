@@ -1,4 +1,4 @@
-"""The Homebox plugin of agentctl-core: your inventory as a page and a command, read only.
+"""The Homebox plugin of orberad: your inventory as a page and a command, read only.
 
 `register` only declares things. It runs in trial boots and in every command, so it writes
 nothing, opens no connection and starts no process.
@@ -9,7 +9,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from agentctl_core.kernel.contrib import (
+from orberad.kernel.contrib import (
     AssetBundle,
     CliCommand,
     Policy,
@@ -18,10 +18,10 @@ from agentctl_core.kernel.contrib import (
     SettingsSchema,
     Worker,
 )
-from agentctl_core.kernel.lazy import lazy
+from orberad.kernel.lazy import lazy
 
-from actl_homebox.client import HomeboxClient
-from actl_homebox.points import RowField, check_row_field
+from orberad_homebox.client import HomeboxClient
+from orberad_homebox.points import RowField, check_row_field
 
 __version__ = "0.1.0"
 
@@ -103,7 +103,7 @@ class _Contributor:
         add("core.rate_limits", RateCategory("homebox-read", 120))
         add("core.rate_limits", RateCategory("homebox-photo", 480))
         for path, handler, rate, doc in ROUTES:
-            target = lazy(f"actl_homebox.routes:{handler}")
+            target = lazy(f"orberad_homebox.routes:{handler}")
             policy = Policy(role="owner", rate=rate, own_rate=True)
             add("core.routes", Route("GET", path, target, policy, doc))
         add(
@@ -111,7 +111,7 @@ class _Contributor:
             CliCommand(
                 "homebox",
                 "your Homebox inventory: places, search, items (read only)",
-                "actl_homebox.cli:Command",
+                "orberad_homebox.cli:Command",
                 inside_agent="allow",
             ),
         )

@@ -11,8 +11,8 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
 
-from agentctl_core.kernel.clock import Clock
-from agentctl_core.kernel.errors import PointError
+from orberad.kernel.clock import Clock
+from orberad.kernel.errors import PointError
 
 ROW_FIELD_BYTES = 2048
 

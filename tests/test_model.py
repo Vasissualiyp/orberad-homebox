@@ -4,8 +4,8 @@ import uuid
 
 import pytest
 
-from actl_homebox import model
-from actl_homebox.errors import HomeboxError
+from orberad_homebox import model
+from orberad_homebox.errors import HomeboxError
 
 
 def uid(name: str) -> str:

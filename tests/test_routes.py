@@ -6,12 +6,12 @@ import inspect
 from types import SimpleNamespace
 
 import pytest
-from agentctl_core.kernel.services import Services
-from agentctl_core.web.http import HttpError, Request, Response
+from orberad.kernel.services import Services
+from orberad.web.http import HttpError, Request, Response
 
-from actl_homebox import routes
-from actl_homebox.errors import CODES, HomeboxError
 from fake_client import BENCH, IRON, PICTURE, FakeClient
+from orberad_homebox import routes
+from orberad_homebox.errors import CODES, HomeboxError
 
 
 @pytest.fixture

@@ -4,13 +4,13 @@ import logging
 import time
 
 import pytest
-from agentctl_core.kernel.clock import FakeClock
-from agentctl_core.kernel.errors import PointError
+from orberad.kernel.clock import FakeClock
+from orberad.kernel.errors import PointError
 
-from actl_homebox.client import HomeboxClient
-from actl_homebox.errors import HomeboxError
-from actl_homebox.points import RowField, check_row_field
 from fake_homebox import ITEM, LOC, FakeHomebox
+from orberad_homebox.client import HomeboxClient
+from orberad_homebox.errors import HomeboxError
+from orberad_homebox.points import RowField, check_row_field
 
 LOGGER = "test.homebox"
 UNKNOWN = "11111111-2222-3333-4444-555555555555"

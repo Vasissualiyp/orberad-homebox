@@ -4,7 +4,7 @@ import os
 
 import pytest
 
-from actl_homebox.config import (
+from orberad_homebox.config import (
     MAX_CRED,
     Credential,
     Settings,
@@ -12,7 +12,7 @@ from actl_homebox.config import (
     setup_of,
     shared,
 )
-from actl_homebox.errors import NOT_CONFIGURED, HomeboxError
+from orberad_homebox.errors import NOT_CONFIGURED, HomeboxError
 
 
 @pytest.mark.parametrize(

@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from agentctl_core.testing import plugins
+from orberad.testing import plugins
 
 from ext.plugin import Plugin
 
@@ -24,7 +24,7 @@ def tree(root: Path) -> Path:
         body=(HERE / "plugin.py").read_text(encoding="utf-8"),
         requires={"homebox": "*"},
     )
-    static = made / "src" / "actl_homebox_ext" / "static"
+    static = made / "src" / "orberad_homebox_ext" / "static"
     static.mkdir()
     (static / "ext.js").write_text((HERE / "ext.js").read_text(encoding="utf-8"), encoding="utf-8")
     return made

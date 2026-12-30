@@ -16,7 +16,7 @@ import {
   safeBadges,
   shouldSearch,
   tagText,
-} from '../../src/actl_homebox/static/logic.js';
+} from '../../src/orberad_homebox/static/logic.js';
 
 const id = (n) => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
 

@@ -6,9 +6,9 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from agentctl_core.kernel.contrib import AssetBundle
+from orberad.kernel.contrib import AssetBundle
 
-from actl_homebox.points import RowField
+from orberad_homebox.points import RowField
 
 STATIC = Path(__file__).resolve().parent / "static"
 

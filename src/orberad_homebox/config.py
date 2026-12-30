@@ -11,7 +11,7 @@ from dataclasses import dataclass
 from typing import Any
 from urllib.parse import urlsplit
 
-from actl_homebox.errors import NOT_CONFIGURED
+from orberad_homebox.errors import NOT_CONFIGURED
 
 MAX_CRED = 4096
 

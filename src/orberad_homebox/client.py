@@ -11,13 +11,13 @@ from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
-from agentctl_core.kernel.clock import Clock, SystemClock, iso
+from orberad.kernel.clock import Clock, SystemClock, iso
 
-from actl_homebox import model
-from actl_homebox.config import Settings, read_credential, setup_of, shared
-from actl_homebox.errors import HomeboxError, not_configured, not_found
-from actl_homebox.points import RowField, RowFields
-from actl_homebox.upstream import Reply, Upstream
+from orberad_homebox import model
+from orberad_homebox.config import Settings, read_credential, setup_of, shared
+from orberad_homebox.errors import HomeboxError, not_configured, not_found
+from orberad_homebox.points import RowField, RowFields
+from orberad_homebox.upstream import Reply, Upstream
 
 TREE_TTL = 300.0
 TREE_STALE = 24 * 3600.0
@@ -229,7 +229,7 @@ class HomeboxClient:
         if which != "thumb" and which not in tuple("01234567"):
             raise HomeboxError("bad_request", "bad photo")
         raw = self._raw_item(item_id)
-        from actl_homebox import photos
+        from orberad_homebox import photos
 
         cap = photos.THUMB_MAX if which == "thumb" else photos.PHOTO_MAX
         too_large = None
@@ -291,7 +291,7 @@ class HomeboxClient:
             raise not_configured(setup["missing"])
 
     def _photos(self) -> Any:
-        from actl_homebox import photos
+        from orberad_homebox import photos
 
         with self._photo_lock:
             if self._photo_store is None:

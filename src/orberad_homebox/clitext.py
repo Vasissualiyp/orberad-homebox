@@ -1,8 +1,8 @@
-"""The text `actl homebox` prints. Every name and text from the inventory is made safe here."""
+"""The text `orberad homebox` prints. Every name and text from the inventory is made safe here."""
 
 from __future__ import annotations
 
-from agentctl_core.cli.output import clean
+from orberad.cli.output import clean
 
 _PATH_SEP = " › "
 

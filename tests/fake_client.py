@@ -6,7 +6,7 @@ import copy
 import uuid
 from typing import Any
 
-from actl_homebox.errors import HomeboxError
+from orberad_homebox.errors import HomeboxError
 
 
 def ident(name: str) -> str:

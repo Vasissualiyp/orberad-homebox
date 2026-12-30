@@ -9,10 +9,10 @@ import uuid
 import zlib
 
 import pytest
-from agentctl_core.kernel.clock import FakeClock
+from orberad.kernel.clock import FakeClock
 
-from actl_homebox import photos
-from actl_homebox.errors import HomeboxError
+from orberad_homebox import photos
+from orberad_homebox.errors import HomeboxError
 
 ITEM, ONE, TWO, THREE, FOUR = (str(uuid.uuid5(uuid.NAMESPACE_URL, str(n))) for n in range(5))
 

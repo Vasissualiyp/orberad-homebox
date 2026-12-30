@@ -12,7 +12,7 @@ import pytest
 
 pytest.importorskip("playwright.sync_api")
 
-from agentctl_core.testing import browser, web
+from orberad.testing import browser, web
 from playwright.sync_api import expect
 
 from conftest import ROOT
@@ -27,7 +27,7 @@ SHOTS = ROOT / "test-results"
 def opened(size: str = "desktop", theme: str = "light") -> Iterator[tuple[Any, Any, Any]]:
     """A paired page on a server of its own; the console must stay clean."""
     path = os.pathsep.join([str(ROOT / "src"), str(ROOT / "tests" / "e2e")])
-    env = {"PYTHONPATH": path, "ACTL_CONTRIB": "page_stub:CONTRIBUTOR,page_stub:EXT"}
+    env = {"PYTHONPATH": path, "ORBERAD_CONTRIB": "page_stub:CONTRIBUTOR,page_stub:EXT"}
     with (
         web.ServerProcess("--fixture", "--seed", "0", "--clock", "manual", env=env) as server,
         browser.browser_page("chromium", SIZES[size], theme) as page,
@@ -49,8 +49,8 @@ def post(page: Any, path: str, body: dict[str, Any]) -> Any:
           const session = await (await fetch('/api/session')).json();
           const answer = await fetch(path, {
             method: 'POST',
-            headers: {'content-type': 'application/json', 'x-actl-csrf': session.csrf,
-                      'x-actl-via': 'click'},
+            headers: {'content-type': 'application/json', 'x-orberad-csrf': session.csrf,
+                      'x-orberad-via': 'click'},
             body: JSON.stringify(body),
           });
           return answer.json();

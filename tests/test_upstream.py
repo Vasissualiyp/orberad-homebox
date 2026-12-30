@@ -4,13 +4,13 @@ import threading
 import time
 
 import pytest
-from agentctl_core.kernel.clock import FakeClock
+from orberad.kernel.clock import FakeClock
 
-from actl_homebox import upstream as upstream_module
-from actl_homebox.config import Settings
-from actl_homebox.errors import HomeboxError
-from actl_homebox.upstream import NEG_TTL, Upstream
 from fake_homebox import ITEM, PNG, FakeHomebox
+from orberad_homebox import upstream as upstream_module
+from orberad_homebox.config import Settings
+from orberad_homebox.errors import HomeboxError
+from orberad_homebox.upstream import NEG_TTL, Upstream
 
 
 @pytest.fixture
