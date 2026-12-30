@@ -1,5 +1,7 @@
 # orberad-homebox
 
+<img src="docs/orberad.svg" align="right" width="72" alt="The logo of Orberad">
+
 A plugin of [Orberad](https://github.com/Vasissualiyp/orberad) that reads your
 [Homebox](https://homebox.software) inventory and shows it, as a page and as the command `orberad homebox`.
 
